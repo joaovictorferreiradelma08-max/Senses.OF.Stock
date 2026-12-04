@@ -10,8 +10,8 @@ O projeto foi desenvolvido inicialmente com tecnologias tradicionais de desenvol
 
 ## Demonstração
 
-- **GitHub:** https://github.com/joaovictorferreiradelma08-max/Sense.OF.Stock
-- **Aplicação:** https://sense-of-stock.vercel.app/
+- **GitHub:** https://github.com/joaovictorferreiradelma08-max/Senses.OF.Stock
+- **Aplicação:** https://sensesofstock.vercel.app/
 
 ## Funcionalidades implementadas
 
