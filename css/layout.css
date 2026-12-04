@@ -89,3 +89,34 @@
 .dashboard-content p {
     color: var(--color-text-secondary);
 }
+
+
+/* Itens da navegação */
+
+.sidebar-navigation a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.sidebar-navigation a svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 1.8;
+    flex-shrink: 0;
+}
+
+.sidebar-navigation a span {
+    font-size: 14px;
+}
+
+.sidebar-navigation a:hover,
+.sidebar-navigation a.active {
+    background-color: var(--color-sidebar-hover);
+    color: var(--color-surface);
+}
