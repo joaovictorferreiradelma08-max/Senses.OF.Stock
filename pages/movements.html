@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Controle de movimentações do Sense.of.Stock">
+
+    <title>Movimentações | Sense.of.Stock</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../js/movements.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h1>Sense<span>.of.Stock</span></h1>
+        </div>
+
+        <nav class="sidebar-navigation">
+            <ul>
+
+                <li>
+                    <a href="../index.html">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="products.html">
+                        <i data-lucide="package"></i>
+                        <span>Produtos</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="movements.html" class="active">
+                        <i data-lucide="arrow-left-right"></i>
+                        <span>Movimentações</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <i data-lucide="clipboard-list"></i>
+                        <span>Inventário</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <i data-lucide="chart-no-axes-column-increasing"></i>
+                        <span>Relatórios</span>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Movimentações</h2>
+
+            <div class="user-information">
+                <span>Administrador</span>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Controle de movimentações</h2>
+                    <p>Registre entradas e saídas de produtos do estoque.</p>
+                </div>
+            </div>
+
+            <!-- Formulário -->
+
+            <section class="product-form-card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Registrar movimentação</h2>
+                        <p>Informe os dados da operação.</p>
+                    </div>
+                </div>
+
+                <form id="movementForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="movementType">
+                                Tipo de movimentação
+                            </label>
+
+                            <select id="movementType" required>
+                                <option value="entrada">Entrada</option>
+                                <option value="saida">Saída</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="movementProduct">
+                                Produto
+                            </label>
+
+                            <select id="movementProduct" required>
+                                <option value="">Selecione um produto</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="movementQuantity">
+                                Quantidade
+                            </label>
+
+                            <input
+                                type="number"
+                                id="movementQuantity"
+                                min="1"
+                                step="1"
+                                placeholder="Ex: 10"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="movementResponsible">
+                                Responsável
+                            </label>
+
+                            <input
+                                type="text"
+                                id="movementResponsible"
+                                maxlength="100"
+                                placeholder="Nome do responsável"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button">
+                            Registrar movimentação
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Histórico -->
+
+            <section class="recent-products">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Histórico de movimentações</h2>
+                        <p id="movementCount">0 movimentações</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+
+                    <table class="products-table">
+
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Código</th>
+                                <th>Tipo</th>
+                                <th>Quantidade</th>
+                                <th>Responsável</th>
+                                <th>Data</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="movementTableBody">
+                            <!-- Dados inseridos pelo JavaScript -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
