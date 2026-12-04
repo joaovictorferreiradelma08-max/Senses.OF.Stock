@@ -1,0 +1,30 @@
+
+/* Configurações globais */
+
+:root {
+    --color-primary: #1e3a8a;
+    --color-primary-light: #2563eb;
+
+    --color-background: #f1f5f9;
+    --color-surface: #ffffff;
+
+    --color-sidebar: #172554;
+    --color-sidebar-hover: #1e3a8a;
+
+    --color-text: #0f172a;
+    --color-text-secondary: #64748b;
+
+    --font-primary: Arial, Helvetica, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
