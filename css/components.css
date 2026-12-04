@@ -1,0 +1,89 @@
+
+/* Cartões de indicadores */
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.page-heading h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: var(--color-text-secondary);
+    font-size: 14px;
+}
+
+/* Grade de indicadores */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+/* Cartão */
+
+.stat-card {
+    background-color: var(--color-surface);
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.stat-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.stat-card-header span:first-child {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+}
+
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: #eff6ff;
+    color: var(--color-primary);
+    font-weight: bold;
+}
+
+.stat-card h3 {
+    font-size: 30px;
+    margin-bottom: 8px;
+    color: var(--color-text);
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+
+/* Responsividade */
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
