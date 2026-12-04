@@ -1,0 +1,14 @@
+# Dependências
+node_modules/
+
+# Arquivos temporários
+*.log
+.cache/
+
+# Configurações de editores
+.vscode/
+.idea/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
