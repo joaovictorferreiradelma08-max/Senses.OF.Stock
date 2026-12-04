@@ -1,21 +1,28 @@
 
 lucide.createIcons();
 
-// Elementos do menu
 
-const menuToggle = document.querySelector("#menuToggle");
-const sidebar = document.querySelector(".sidebar");
+import { MovementController } from "./movementController.js";
+import { MovementView } from "./movementView.js";
 
-// Abrir e fechar menu
+function initializeApp() {
+    try {
+        MovementView.renderProducts();
+        MovementView.renderMovements();
 
-menuToggle.addEventListener("click", () => {
+        MovementController.init();
 
-    const isOpen = sidebar.classList.toggle("active");
+        if (globalThis.lucide?.createIcons) {
+            globalThis.lucide.createIcons();
+        }
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Fechar menu" : "Abrir menu"
-    );
+        console.info("SenseStock inicializado com sucesso.");
 
-});
+    } catch (error) {
+        console.error("Erro ao inicializar o sistema:", error);
+        alert("Não foi possível inicializar o módulo de movimentações.");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", initializeApp);
+
