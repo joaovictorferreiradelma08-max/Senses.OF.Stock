@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Cadastro e gerenciamento de produtos do Sense.of.Stock">
+
+    <title>Produtos | Sense.of.Stock</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../js/products.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h1>Sense<span>.of.Stock</span></h1>
+        </div>
+
+        <nav class="sidebar-navigation">
+            <ul>
+                <li>
+                    <a href="../index.html">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="products.html" class="active">
+                        <i data-lucide="package"></i>
+                        <span>Produtos</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <i data-lucide="arrow-left-right"></i>
+                        <span>Movimentações</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <i data-lucide="clipboard-list"></i>
+                        <span>Inventário</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <i data-lucide="chart-no-axes-column-increasing"></i>
+                        <span>Relatórios</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h2>Produtos</h2>
+
+            <div class="user-information">
+                <span>Administrador</span>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Gerenciamento de produtos</h2>
+                    <p>Cadastre, consulte e gerencie seus produtos.</p>
+                </div>
+            </div>
+
+            <section class="product-form-card">
+
+                <div class="section-header">
+                    <div>
+                        <h2 id="formTitle">Cadastrar produto</h2>
+                        <p>Preencha as informações do produto.</p>
+                    </div>
+                </div>
+
+                <form id="productForm">
+
+                    <input type="hidden" id="productId">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="productName">Nome do produto</label>
+                            <input
+                                type="text"
+                                id="productName"
+                                placeholder="Ex: Teclado mecânico"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productCode">Código</label>
+                            <input
+                                type="text"
+                                id="productCode"
+                                placeholder="Ex: PRD-001"
+                                maxlength="30"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productCategory">Categoria</label>
+                            <input
+                                type="text"
+                                id="productCategory"
+                                placeholder="Ex: Periféricos"
+                                maxlength="60"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productQuantity">Quantidade inicial</label>
+                            <input
+                                type="number"
+                                id="productQuantity"
+                                min="0"
+                                step="1"
+                                placeholder="Ex: 25"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productMinimum">Estoque mínimo</label>
+                            <input
+                                type="number"
+                                id="productMinimum"
+                                min="0"
+                                step="1"
+                                placeholder="Ex: 5"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productPrice">Preço de aquisição (R$)</label>
+                            <input
+                                type="number"
+                                id="productPrice"
+                                min="0"
+                                step="0.01"
+                                placeholder="Ex: 150.00"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="primary-button" id="saveButton">
+                            Cadastrar produto
+                        </button>
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="cancelButton"
+                            hidden
+                        >
+                            Cancelar edição
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="recent-products">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Produtos cadastrados</h2>
+                        <p id="productCount">0 produtos encontrados</p>
+                    </div>
+                </div>
+
+                <div class="search-container">
+                    <i data-lucide="search"></i>
+
+                    <input
+                        type="search"
+                        id="searchProduct"
+                        placeholder="Pesquisar por nome ou código..."
+                    >
+                </div>
+
+                <div class="table-container">
+
+                    <table class="products-table">
+
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Código</th>
+                                <th>Categoria</th>
+                                <th>Quantidade</th>
+                                <th>Preço</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productTableBody">
+                            <!-- Produtos inseridos pelo JavaScript -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
